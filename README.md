@@ -19,10 +19,10 @@ Set these permissions to true. It's a whitelist of blocks that could be modified
 * nerfstick.use.minecraft.note_block.\*
 * nerfstick.use.minecraft.observer.\*
 * nerfstick.use.minecraft.rail.\*
-* nerfstick.use.minecraft.redstone_comparator.\*
+* nerfstick.use.minecraft.comparator.\*
 * nerfstick.use.minecraft.tripwire_hook.\*
-* nerfstick.use.redstone_lamp.\*
-* nerfstick.use.minecraft.ender_chest
+* nerfstick.use.minecraft.redstone_lamp.\*
+* nerfstick.use.minecraft.ender_chest.\*
 * r=nerfstick.use.minecraft.\*_chest.\*
 * r=nerfstick.use.minecraft.\*_fence.\*
 * r=nerfstick.use.minecraft.\*_gate.\*
@@ -31,7 +31,7 @@ Set these permissions to true. It's a whitelist of blocks that could be modified
 * r=nerfstick.use.minecraft.\*_leaves.\*
 * r=nerfstick.use.minecraft.\*_log.\*
 * r=nerfstick.use.minecraft.\*_rail.\*
-* r=nerfstick.use.minecraft.\*_repeater.\*
+* nerfstick.use.minecraft.repeater.\*
 * r=nerfstick.use.minecraft.\*_sign.\*
 * r=nerfstick.use.minecraft.\*_stairs.\*
 * r=nerfstick.use.minecraft.\*_trapdoor.\*
