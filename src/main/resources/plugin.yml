@@ -5,3 +5,7 @@ api-version: "1.20"
 authors: [ DrBot ]
 description: Nerfs debug sticks
 softdepend: [ GriefPrevention, WorldEdit, WorldGuard ]
+permissions:
+  nerfstick.preset.survival:
+    description: Allows modifying the block states that are fair in survival
+    default: op

@@ -1,41 +1,62 @@
 # Nerfstick
 Nerfs debug stick to make it more fair in survival. For example, Nerfstick can prevents debug usage on doors and beds since you can duplicate the item like that. It can also prevent usage on waterloggable blocks in the nether since you can add water in the nether like that. This should also respect claims and other protections. It's super configurable too with permissions! 
 
-## Setup for Luckperms
-Here's what I use on my server and it's a good starting point. Luckperms works with regex and that's what the r= means in the permissions below but some permission plugins might not support this so if you're not using Luckperms, look into that some more.
+## Setup
+Give players this permission:
 
-Set **minecraft.debugstick.always** to true to allow players to use the debug stick outside of creative mode. This permission comes from Spigot so if you're not using Spigot or a fork of it, see if there's another permissoion or plugin to do the same.
+```
+nerfstick.preset.survival
+```
 
-Set **r=nerfstick.use.minecraft.\*.waterlogged** to **false** in context of dimension-type **the_nether**. This is to prevent waterlogging blocks in the nether.
+With [LuckPerms](https://luckperms.net/), you can give it to everyone with one command:
 
-Set these permissions to true. It's a whitelist of blocks that could be modified with the stick.
-* nerfstick.use.minecraft.barrel.\*
-* nerfstick.use.minecraft.bell.\*
-* nerfstick.use.minecraft.furnace.\*
-* nerfstick.use.minecraft.ladder.\*
-* nerfstick.use.minecraft.lectern.\*
-* nerfstick.use.minecraft.lever.\*
-* nerfstick.use.minecraft.lightning_rod.\*
-* nerfstick.use.minecraft.note_block.\*
-* nerfstick.use.minecraft.observer.\*
-* nerfstick.use.minecraft.rail.\*
-* nerfstick.use.minecraft.comparator.\*
-* nerfstick.use.minecraft.tripwire_hook.\*
-* nerfstick.use.minecraft.redstone_lamp.\*
-* nerfstick.use.minecraft.ender_chest.\*
-* r=nerfstick.use.minecraft.\*_chest.\*
-* r=nerfstick.use.minecraft.\*_fence.\*
-* r=nerfstick.use.minecraft.\*_gate.\*
-* r=nerfstick.use.minecraft.\*_glazed_terracotta.\*
-* r=nerfstick.use.minecraft.\*_lantern.\*
-* r=nerfstick.use.minecraft.\*_leaves.\*
-* r=nerfstick.use.minecraft.\*_log.\*
-* r=nerfstick.use.minecraft.\*_rail.\*
-* nerfstick.use.minecraft.repeater.\*
-* r=nerfstick.use.minecraft.\*_sign.\*
-* r=nerfstick.use.minecraft.\*_stairs.\*
-* r=nerfstick.use.minecraft.\*_trapdoor.\*
-* r=nerfstick.use.minecraft.\*_wall.\*
+```
+/lp group default permission set nerfstick.preset.survival true
+```
 
+That's it. It works with any permissions plugin, and only lets players change things that are fair in survival. Non-op players without it can't use the debug stick at all.
 
+You don't need to grant `minecraft.debugstick.always`, and it's best to leave it unset. Nerfstick works in survival without it, and it would let players use the unrestricted vanilla debug stick if Nerfstick ever isn't running.
 
+## What the preset allows
+| Blocks | What players can change |
+|---|---|
+| Stairs, trapdoors, fence gates | Direction, shape, top or bottom half, open or closed |
+| Doors | Hinge side |
+| Fences, walls, glass panes, bars, mushroom blocks | Which sides connect |
+| Logs, wood, pillars, chains, froglights, and similar | Axis |
+| Signs, banners, heads, glazed terracotta, wall torches, ladders, petals | Direction |
+| Chests, barrels, shulker boxes, furnaces, lecterns, anvils, and other utility blocks | Direction |
+| Dispensers, droppers, hoppers, observers, crafters | Direction |
+| Buttons, levers, grindstones, bells, lanterns | Direction and how they're attached |
+| Rails, repeaters, comparators, note blocks | Shape, delay, mode, note, and instrument |
+| Redstone lamps, copper bulbs, furnaces, campfires | Lit or unlit |
+| Leaves | Whether they decay |
+
+It leaves out anything that can dupe items, create blocks or water, lose stored items, or give free redstone power.
+
+## Customizing it
+You can allow or deny any single property with this permission:
+
+```
+nerfstick.use.minecraft.<block>.<property>
+```
+
+These override the preset. For example, set `nerfstick.use.minecraft.ladder.facing` to **false** to stop players from rotating ladders. In LuckPerms, `nerfstick.use.minecraft.ladder.*` covers every property of a block.
+
+If you added the long permission list from an older version of this page, remove those permissions when you switch to the preset. They allow more than the preset does.
+
+## Permissions to avoid
+Avoid granting a whole block with `<block>.*`, because it may include one of these:
+
+| Property | Why |
+|---|---|
+| `half` on doors and tall plants, `part` on beds | Dupes the item |
+| `type` on slabs | Turns one slab into two |
+| `candles`, `pickles`, `eggs`, `layers`, `flower_amount`, `segment_amount` | Dupes the item |
+| `age`, `berries`, `honey_level` | Free crops, berries, and honey |
+| `waterlogged` | Creates water without a bucket, even in the Nether |
+| `level` on cauldrons and composters, `charges` on respawn anchors, `eye` on end portal frames | Free water, bone meal, respawn charges, and portal eyes |
+| `facing` and `extended` on pistons | Can delete or break nearby blocks |
+| `has_book` on lecterns, `slot_*_occupied` on chiseled bookshelves | Can hide or lose stored books |
+| `powered`, `power` | Free redstone signals |

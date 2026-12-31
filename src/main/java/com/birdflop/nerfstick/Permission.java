@@ -34,7 +34,13 @@ public final class Permission {
         String[] blockIdParts = blockId.split(":");
         String namespace = blockIdParts[0];
         String id = blockIdParts[1];
-        return player.hasPermission(makeGroup(BASE_GROUP, "use", namespace, id, stateName));
+        String permission = makeGroup(BASE_GROUP, "use", namespace, id, stateName);
+        if (player.hasPermission(permission)) return true;
+
+        // An explicit denial of this block state overrides the preset
+        return !player.isPermissionSet(permission)
+                && player.hasPermission(SurvivalPreset.PERMISSION)
+                && SurvivalPreset.allows(namespace, id, stateName);
     }
 
     // Check with protection plugins to see if the player can edit the block
