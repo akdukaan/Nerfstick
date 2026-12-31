@@ -10,6 +10,7 @@ public final class Nerfstick extends JavaPlugin {
         // Plugin startup logic
         getServer().getPluginManager().registerEvents(new NerfstickListener(), this);
         new Metrics(this, 26337);
+        UpdateChecker.run(this, "nerfstick");
     }
 
     @Override
